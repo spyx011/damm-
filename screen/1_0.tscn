@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dx1q1safi1anl"]
+
+[ext_resource type="Script" uid="uid://ujaum0ndefk3" path="res://code/1_0.gd" id="1_pr4pu"]
+[ext_resource type="Script" uid="uid://d2400gpnncn0m" path="res://code/camera_3d.gd" id="2_ywgpo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pr4pu"]
+sky_top_color = Color(0.43838584, 0.47560954, 0.19622058, 1)
+sky_horizon_color = Color(0.6656964, 0.68582743, 0.5928216, 1)
+ground_bottom_color = Color(0.14803976, 0.19134018, 0.09870564, 1)
+ground_horizon_color = Color(0.6656964, 0.68582743, 0.5928216, 1)
+
+[sub_resource type="Sky" id="Sky_ywgpo"]
+sky_material = SubResource("ProceduralSkyMaterial_pr4pu")
+
+[sub_resource type="Environment" id="Environment_1f52m"]
+background_mode = 2
+sky = SubResource("Sky_ywgpo")
+glow_enabled = true
+fog_enabled = true
+fog_light_energy = 0.62
+fog_density = 0.008
+
+[node name="1_0" type="Node3D" unique_id=1726656425]
+script = ExtResource("1_pr4pu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=882375832]
+environment = SubResource("Environment_1f52m")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=960904058]
+transform = Transform3D(0.9832549, 0.06973855, -0.16836372, 0.07529663, 0.68585855, 0.7238291, 0.16595247, -0.72438574, 0.66912264, 15.134256, 62.639732, 74.875084)
+script = ExtResource("2_ywgpo")
