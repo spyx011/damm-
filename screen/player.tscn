@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://bhuyq6481npfw"]
 
 [ext_resource type="Script" uid="uid://cceitr573a0yl" path="res://code/player.gd" id="1_ot5mo"]
+[ext_resource type="Texture2D" uid="uid://xxesve77yyls" path="res://assets/tower2/pool0048_texture_pbr_20250901.png" id="2_mwr1b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mwr1b"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jfcy8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mw080"]
+albedo_texture = ExtResource("2_mwr1b")
 
 [node name="player" type="CharacterBody3D" unique_id=1012948784]
 script = ExtResource("1_ot5mo")
@@ -14,3 +18,4 @@ shape = SubResource("BoxShape3D_mwr1b")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1065821187]
 mesh = SubResource("BoxMesh_jfcy8")
+surface_material_override/0 = SubResource("StandardMaterial3D_mw080")

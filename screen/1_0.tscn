@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://ujaum0ndefk3" path="res://code/1_0.gd" id="1_pr4pu"]
 [ext_resource type="Script" uid="uid://d2400gpnncn0m" path="res://code/camera_3d.gd" id="2_ywgpo"]
 [ext_resource type="PackedScene" uid="uid://bhuyq6481npfw" path="res://screen/player.tscn" id="3_1f52m"]
+[ext_resource type="PackedScene" uid="uid://c57h1nfdadywv" path="res://assets/island/island done.fbx" id="4_nuffi"]
+[ext_resource type="PackedScene" uid="uid://ceeimevucn6aw" path="res://assets/tower 1/c079901bb4d049b19f44615059c8f80c.blend" id="5_fw76c"]
+[ext_resource type="PackedScene" uid="uid://3xr2linm5g5x" path="res://assets/tower2/pool0048.glb" id="6_oe2k3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pr4pu"]
 sky_top_color = Color(0.43838584, 0.47560954, 0.19622058, 1)
@@ -35,3 +38,12 @@ script = ExtResource("2_ywgpo")
 
 [node name="player" parent="." unique_id=1012948784 instance=ExtResource("3_1f52m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1328366, 0)
+
+[node name="island done" parent="." unique_id=980710666 instance=ExtResource("4_nuffi")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -15.4882145, 1.0860066, 3.1038094)
+
+[node name="Game" parent="." unique_id=1517244766 instance=ExtResource("5_fw76c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159.946, -1.1282253, -68.24193)
+
+[node name="convert" parent="." unique_id=555406727 instance=ExtResource("6_oe2k3")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -0.246, 0, 90.916)
