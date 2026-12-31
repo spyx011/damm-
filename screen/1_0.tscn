@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ujaum0ndefk3" path="res://code/1_0.gd" id="1_pr4pu"]
 [ext_resource type="Script" uid="uid://d2400gpnncn0m" path="res://code/camera_3d.gd" id="2_ywgpo"]
+[ext_resource type="PackedScene" uid="uid://bhuyq6481npfw" path="res://screen/player.tscn" id="3_1f52m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pr4pu"]
 sky_top_color = Color(0.43838584, 0.47560954, 0.19622058, 1)
@@ -22,6 +23,8 @@ fog_density = 0.008
 
 [node name="1_0" type="Node3D" unique_id=1726656425]
 script = ExtResource("1_pr4pu")
+wave_height = 0.0
+wave_speed = 0.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=882375832]
 environment = SubResource("Environment_1f52m")
@@ -29,3 +32,6 @@ environment = SubResource("Environment_1f52m")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=960904058]
 transform = Transform3D(0.9832549, 0.06973855, -0.16836372, 0.07529663, 0.68585855, 0.7238291, 0.16595247, -0.72438574, 0.66912264, 15.134256, 62.639732, 74.875084)
 script = ExtResource("2_ywgpo")
+
+[node name="player" parent="." unique_id=1012948784 instance=ExtResource("3_1f52m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1328366, 0)

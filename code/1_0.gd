@@ -5,6 +5,9 @@ extends Node3D
 @export var size := 2000.0          # width of the water in meters
 @export var follow_camera := true   # makes the ocean feel endless
 
+@export var wave_height := 1.0
+@export var wave_speed := 1.0
+
 const SPACING := 4.0                # distance between wave vertices
 
 const SHADER := """
@@ -14,6 +17,7 @@ uniform vec3 deep_color : source_color = vec3(0.01, 0.12, 0.22);
 uniform vec3 shallow_color : source_color = vec3(0.05, 0.42, 0.52);
 uniform float wave_height = 1.0;
 uniform float wave_speed = 1.0;
+uniform float wave_time = 0.0;
 
 varying vec3 world_pos;
 
@@ -21,7 +25,7 @@ varying vec3 world_pos;
 vec3 wave(vec2 p, vec2 dir, float len, float amp) {
 	vec2 d = normalize(dir);
 	float k = TAU / len;
-	float phase = k * dot(d, p) - sqrt(9.8 * k) * TIME * wave_speed;
+	float phase = k * dot(d, p) - sqrt(9.8 * k) * wave_time * wave_speed;
 	return vec3(amp * sin(phase), d * amp * k * cos(phase));
 }
 
@@ -56,6 +60,7 @@ void fragment() {
 """
 
 var water: MeshInstance3D
+var time := 0.0
 
 func _ready() -> void:
 	var mesh := PlaneMesh.new()
@@ -74,7 +79,24 @@ func _ready() -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
 
-func _process(_delta: float) -> void:
+# same waves as the shader, so things can float on them
+func get_height(pos: Vector3) -> float:
+	var p := Vector2(pos.x, pos.z)
+	var h := _wave(p, Vector2(1.0, 0.3), 60.0, 0.7) \
+		+ _wave(p, Vector2(0.6, 1.0), 33.0, 0.35) \
+		+ _wave(p, Vector2(-0.4, 0.8), 19.0, 0.18)
+	return global_position.y + h * wave_height
+
+func _wave(p: Vector2, dir: Vector2, length: float, amp: float) -> float:
+	var k := TAU / length
+	return amp * sin(k * dir.normalized().dot(p) - sqrt(9.8 * k) * time * wave_speed)
+
+func _process(delta: float) -> void:
+	time += delta
+	var mat := water.mesh.surface_get_material(0) as ShaderMaterial
+	mat.set_shader_parameter("wave_time", time)
+	mat.set_shader_parameter("wave_height", wave_height)
+	mat.set_shader_parameter("wave_speed", wave_speed)
 	if Engine.is_editor_hint() or not follow_camera:
 		return
 	var cam := get_viewport().get_camera_3d()
